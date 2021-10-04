@@ -50,18 +50,22 @@ The qiime developers have done their work to try to explain the qiime analysis p
 
 They have many flowcharts to breakdown what happens in a process. These can be hard to understand and this is a key to the coloring scheme.
 
+![Qiime2 Flowchart Key](https://docs.qiime2.org/2021.8/_images/key.png)
 
-![](images/qiime_flowchart_key.png)
+
 
 Now what is the overall process that qiime uses? Check out the flowchart:
 
-![Remember, Green:Artifact, Yellow:Method, Blue:visualizer ](images/qiime_process_overview.png)
+<img src="https://docs.qiime2.org/2021.8/_images/overview.png" width=75% height=75%>
+
+Remember, Green:Artifact, Yellow:Method, Blue:visualizer 
+
 
 #### Demultiplexing
 
 The qiime process can start with one sequence file. Usually I get samples already demultiplexed by the sequencer software. You don't have to do demultiplexing (demux) with qiime, but you can.
 
-![](images/qiime_demux.png)
+<img src="https://docs.qiime2.org/2021.8/_images/derep-denoise.png">
 
 #### Denoising
 
