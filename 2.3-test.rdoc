@@ -1,0 +1,55 @@
+---
+title: "Setting up the qiime pipeline to a slurm submission file"
+author: "ANSC595"
+date: "3/9/2021"
+output: html_document
+---
+
+**Why should you strive to always use the scheduler and not the interactive session**
+
+1. When you run interactive you are relying on your internet connection between your computer and the cluster. If this connection is interrupted even for a short time, the job will be killed.
+2. When you are running the analysis for your project the processes will take much longer than the tutorials because the tutorial datasets were purposefully small.
+3. When you submit to the scheduler, you can request more cpus to ensure you have enough computational power and to make it go faster 
+4. Both your terminal and computer are free to do other things or can be shut down.
+5. The job submission file can also serve as your lab journal to build your analysis pipeline. I wouldn't immediately list all the commands all at once and tell it to run. You will probably get an error and it will be hard to troubleshoot. So I would add 1 command at a time, and test it.
+
+```{gray}
+$ cd $RCAC_SCRATCH
+$ cd qiime
+#if that directory doesn't exist, make the directory first.
+$ mkdir moving_pictures_pipeline
+$ cd moving_pictures_pipeline
+$ mkdir scripts
+$ cd scripts
+$ cp /depot/microbiome/data/2021_ANSC595/john2185/qiime/moving-pictures/qiime_pipeline.slurm .
+```
+
+This `qiime_pipeline.slurm` script contains all the steps in the moving pictures tutorial in one easy step. 
+
+```{green}
+1. What is the problem with having everything in one "easy" step?
+2. Which steps do you need to customize based on a particular project?
+3. Should you run the process in multiple pipeline submissions or all at once?  
+```
+
+One key thing that will  (likely) be different for you is the very first step: importing the sequences to qiime. So lets use another example to import sequences using the MANIFEST method.
+
+I have gotten the demultiplexed fastq files and made a manifest file for the moving pictures tutorial. You can find these files here
+
+`/depot/microbiome/data/2021_ANSC595/john2185/qiime/moving-pictures`
+
+Create a new directory called `sequence-data` in you `moving-pictures-pipeline` directory
+
+```{gray}
+cd $RCAC_SCRATCH
+$ cd qiime/moving_pictures_pipeline
+$ mkdir sequence-data
+```
+
+Then do the following:
+
+1. Copy the sequence files from `/depot/microbiome/data/2021_ANSC595/john2185/qiime/moving-pictures/fastq_files` to `sequence-data/`
+2. Copy `/depot/microbiome/data/2021_ANSC595/john2185/qiime/moving-pictures/fastq_files/moving-pictures-manifest.tsv` to `moving_pictures_pipeline`. This is an example file but with Dr. Johnson's file path.
+3. Create your own manifest file using the Manifest tutorial file from last class
+4. Import the sequences to Qiime. Refer to the Import data tutorial on the qiime website https://docs.qiime2.org/2021.2/tutorials/importing/. Refer to the section called **SingleEndFastqManifestPhred33V2** 
+5. Incorporate this import method into your pipeline. You will not need the demix step when you import with the manifest method.
