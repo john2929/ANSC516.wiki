@@ -1,3 +1,3 @@
-Copyright date: 
+Copyright Tim Johnson 2022
 
-date: "`r format(Sys.time(), '%d %B, %Y')`"
+date: Sys.time()
