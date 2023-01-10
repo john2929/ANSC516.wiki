@@ -9,3 +9,5 @@ Use the table of contents to the right to navigate to specific tutorials. Here i
 6. mothur software
 8. Analysis beyond the standard alpha, beta, taxonomy
 9. What about applying this to my own data?
+
+Let's get exploring!
