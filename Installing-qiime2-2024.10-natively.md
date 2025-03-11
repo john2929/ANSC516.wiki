@@ -33,8 +33,8 @@ qiime tools import --help
 ```
 
 For the next person, all you need to do is activate the environment that Dr. Johnson created.
+
 ```
-module load conda
 #This is the environment
 conda activate qiime2-amplicon-2024.10
 ```
