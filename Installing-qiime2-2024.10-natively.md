@@ -37,13 +37,15 @@ For the next person, all you need to do is activate the environment that Dr. Joh
 module load conda
 #This is the environment
 conda activate qiime2-amplicon-2024.10
+```
 
 To determine the currently active conda environment, run the following command and look for the line that starts with “active environment”:
+
 ```
 conda info
 ```
 
-##If you want to unload or deactivate the condo environment use the following
+If you want to unload or deactivate the condo environment use the following
 ```
 conda deactivate
 ```
