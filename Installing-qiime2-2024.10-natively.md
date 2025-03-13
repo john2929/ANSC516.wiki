@@ -11,15 +11,12 @@ https://www.rcac.purdue.edu/knowledge/scholar/run/examples/apps/python/conda
 
 These are the steps Dr. Johnson followed to install qiime2 ver 2024.10
 
-```
-cd /depot/microbiome/apps/
+DO NOT START AN INTERACTIVE SESSION FIRST. You have to be on the front end for this to work
 
+```
 #Load conda as the software manager. For me it was important to 
 #write out "module load" rather than using "ml"
 module load conda
-
-#delete any old environments under the same I want to use
-rcac-conda-env delete -n qiime2-2024.10
 
 #Download the qiime2 installation files
 wget https://data.qiime2.org/distro/amplicon/qiime2-amplicon-2024.10-py310-linux-conda.yml
@@ -29,7 +26,7 @@ conda env create -n qiime2-amplicon-2024.10 --file qiime2-amplicon-2024.10-py310
 rm qiime2-amplicon-2024.10-py310-linux-conda.yml
 
 #Test the software
-qiime tools import --help
+qiime --help
 ```
 
 For the next person, all you need to do is activate the environment that Dr. Johnson created.
